@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Encoding – Year 12 Pre-learning | Pearson Edexcel IAS</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;}
+
+.opt{display:block;font-family:'Lato',sans-serif;font-size:14pt;padding:11px 18px;border:2px solid #d0d0d0;border-radius:6px;background:#ffffff;color:#333333;cursor:pointer;margin-bottom:10px;line-height:1.4;user-select:none;-webkit-user-select:none;transition:background 0.12s,border-color 0.12s;}
+.opt:hover{background:#e3f2fd;border-color:#007BA6;}
+.opt.correct{background:#e8f5e9!important;border-color:#388e3c!important;color:#1b5e20!important;font-weight:700;pointer-events:none;cursor:default;}
+.opt.wrong{background:#ffebee!important;border-color:#C62828!important;color:#7f0000!important;pointer-events:none;cursor:default;}
+.opt.reveal{background:#e8f5e9!important;border-color:#388e3c!important;color:#1b5e20!important;font-weight:700;pointer-events:none;cursor:default;}
+.opt.locked{pointer-events:none;cursor:default;}
+
+.wopt{display:inline-block;font-family:'Courier New',Courier,monospace;font-size:13pt;font-weight:700;padding:8px 18px;border:2px solid #d0d0d0;border-radius:6px;background:#ffffff;color:#333333;cursor:pointer;margin:4px 6px 4px 0;line-height:1.4;user-select:none;-webkit-user-select:none;transition:background 0.12s,border-color 0.12s;}
+.wopt:hover{background:#e3f2fd;border-color:#007BA6;}
+.wopt.correct{background:#e8f5e9!important;border-color:#388e3c!important;color:#1b5e20!important;pointer-events:none;}
+.wopt.wrong{background:#ffebee!important;border-color:#C62828!important;color:#7f0000!important;pointer-events:none;}
+.wopt.reveal{background:#e8f5e9!important;border-color:#388e3c!important;color:#1b5e20!important;pointer-events:none;}
+.wopt.locked{pointer-events:none;}
+
+.fb{display:none;font-family:'Lato',sans-serif;font-size:14pt;line-height:1.65;padding:14px 18px;border-radius:6px;margin-top:14px;}
+.fb-ok{background:#e8f5e9;color:#1b5e20;border:1px solid #81c784;}
+.fb-bad{background:#ffebee;color:#7f0000;border:1px solid #ef9a9a;}
+
+.tf-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;padding:12px 16px;background:#fff;border:1px solid #d0d0d0;border-radius:6px;flex-wrap:wrap;}
+.tf-stmt{flex:1;font-family:'Lato',sans-serif;font-size:14pt;color:#333;line-height:1.5;}
+.tf-btns{display:flex;gap:8px;flex-shrink:0;margin-top:2px;}
+.tf-btn{font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;padding:7px 18px;border:2px solid #d0d0d0;border-radius:6px;background:#fff;color:#333;cursor:pointer;}
+.tf-btn:hover{background:#e3f2fd;border-color:#007BA6;}
+.tf-btn.ok{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;pointer-events:none;}
+.tf-btn.bad{background:#ffebee;border-color:#C62828;color:#7f0000;pointer-events:none;}
+.tf-btn.show{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;pointer-events:none;}
+.tf-row.done .tf-btn{pointer-events:none;}
+.tf-row > div:not(.tf-stmt):not(.tf-btns){flex-basis:100%;}
+
+.match-row{display:grid;grid-template-columns:200px 1fr;gap:8px;margin-bottom:8px;align-items:center;}
+.match-term{font-family:'Courier New',monospace;font-size:13pt;font-weight:700;padding:9px 12px;background:#1e1e2e;border-radius:6px;color:#a6e3a1;text-align:center;line-height:1.4;}
+.match-sel{font-family:'Lato',sans-serif;font-size:13pt;padding:9px 12px;border:2px solid #d0d0d0;border-radius:6px;background:#fff;color:#333;width:100%;cursor:pointer;}
+.match-sel:focus{outline:none;border-color:#007BA6;}
+.match-row.ok .match-sel{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+.match-row.bad .match-sel{background:#ffebee;border-color:#C62828;color:#7f0000;}
+.match-btn,.check-btn{display:inline-block;font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;padding:8px 22px;border:2px solid #007BA6;border-radius:6px;background:#007BA6;color:#fff;cursor:pointer;margin-top:12px;}
+.match-btn:hover,.check-btn:hover{background:#005f80;}
+.match-btn:disabled,.check-btn:disabled{background:#b3d4e8;border-color:#b3d4e8;cursor:default;}
+.match-result,.drag-result{display:none;font-family:'Lato',sans-serif;font-size:14pt;line-height:1.65;padding:14px 18px;border-radius:6px;margin-top:12px;}
+
+.drag-bank{display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:#f0f8ff;border:2px dashed #b3d4e8;border-radius:6px;min-height:52px;margin-bottom:12px;}
+.drag-chip{font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;padding:7px 16px;border:2px solid #007BA6;border-radius:6px;background:#e3f2fd;color:#007BA6;cursor:grab;white-space:nowrap;user-select:none;-webkit-user-select:none;line-height:1.3;}
+.drag-chip:active{cursor:grabbing;opacity:0.7;}
+.drag-chip.picked{outline:3px solid #e65100;outline-offset:1px;}
+.drag-chip.locked{cursor:default;pointer-events:none;opacity:0.75;}
+.drop-zone{display:inline-flex;align-items:center;justify-content:center;min-width:130px;padding:4px 8px;border-bottom:3px solid #007BA6;background:#fafafa;font-family:'Lato',sans-serif;font-size:12pt;color:#C62828;font-weight:700;vertical-align:middle;text-align:center;min-height:36px;cursor:pointer;}
+.drop-zone:empty::before{content:'?';}
+.drop-zone.drag-over,.drag-bank.drag-over{background:#e3f2fd;border-bottom-color:#C62828;}
+.drop-zone .drag-chip{white-space:normal;}
+.sort-zone{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:6px;min-height:76px;}
+.sort-zone .drag-chip,.long-chips .drag-chip{white-space:normal;}
+.tap-tip{font-size:11pt;color:#666;margin-bottom:10px;font-style:italic;}
+
+code,.bin{font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;font-size:13pt;font-weight:700;letter-spacing:0.04em;}
+.cx-tbl{border-collapse:collapse;width:100%;font-size:13pt;}
+.cx-tbl th{background:#007BA6;color:#fff;padding:9px 14px;border:1px solid #005f80;text-align:center;}
+.cx-tbl td{border:1px solid #d0d0d0;padding:8px 14px;text-align:left;vertical-align:top;}
+.cx-tbl tr:nth-child(even) td{background:#f0f8ff;}
+.cx-tbl td.c{text-align:center;}
+.cx-tbl td.m{font-family:'Courier New',monospace;font-weight:700;text-align:center;letter-spacing:0.08em;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.g2>*,.g3>*{min-width:0;}
+
+/* column arithmetic */
+.sum{font-family:'Courier New',monospace;font-size:14pt;font-weight:700;line-height:1.6;background:#1e1e2e;color:#cdd6f4;border-radius:8px;padding:14px 18px;white-space:pre;overflow-x:auto;margin:0;}
+.sum .cm{color:#6c7086;font-weight:400;}
+.sum .r{color:#f38ba8;}
+.sum .gr{color:#a6e3a1;}
+.sum .y{color:#f9e2af;}
+
+/* bit widgets */
+.bitrow{display:flex;gap:5px;align-items:flex-end;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;}
+.bcell{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bpv{font-size:11.5pt;font-weight:700;color:#007BA6;min-width:50px;text-align:center;background:#e3f2fd;border-radius:4px;padding:2px 4px;}
+.bpv.neg{color:#fff;background:#C62828;}
+.bit{width:50px;height:50px;border:2px solid #333;border-radius:6px;background:#fff;font-family:'Courier New',monospace;font-size:20pt;font-weight:700;color:#333;cursor:pointer;padding:0;transition:background 0.1s;}
+.bit:hover{border-color:#007BA6;}
+.bit.on{background:#007BA6;color:#fff;border-color:#005f80;}
+.bpoint{font-size:30pt;font-weight:700;color:#C62828;line-height:50px;padding:0 2px;align-self:flex-end;}
+.bitrow.locked .bit{pointer-events:none;}
+.bitrow.locked .bit.on{background:#388e3c;border-color:#1b5e20;}
+.explorer{background:#fff;border:2px solid #007BA6;border-radius:8px;padding:16px 18px;margin-bottom:16px;}
+.ex-out{margin-top:12px;font-size:13pt;line-height:1.7;}
+.ex-val{font-size:20pt;font-weight:700;color:#007BA6;}
+.bitq{background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;margin-bottom:12px;}
+.bitq-t{font-size:14pt;font-weight:700;margin-bottom:8px;}
+.bitq .check-btn{margin-top:10px;}
+
+/* type-in */
+.inq-row{background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:12px 16px;margin-bottom:10px;}
+.inq-q{font-size:14pt;margin-bottom:8px;line-height:1.5;}
+.inq{font-family:'Courier New',monospace;font-size:14pt;font-weight:700;padding:8px 12px;border:2px solid #d0d0d0;border-radius:6px;width:200px;max-width:100%;}
+.inq:focus{outline:none;border-color:#007BA6;}
+.inq.ok{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+.inq.bad{background:#ffebee;border-color:#C62828;color:#7f0000;}
+.inq-btn{font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;padding:8px 18px;border:2px solid #007BA6;border-radius:6px;background:#007BA6;color:#fff;cursor:pointer;margin-left:6px;}
+.inq-btn:disabled{background:#b3d4e8;border-color:#b3d4e8;cursor:default;}
+.inq-fb{display:none;margin-top:8px;padding:10px 14px;border-radius:6px;font-size:13pt;line-height:1.6;}
+
+@media (max-width:720px){
+  .g2,.g3{grid-template-columns:1fr;}
+  .match-row{grid-template-columns:1fr;}
+  .tf-row{flex-direction:column;}
+  .bit{width:36px;height:40px;font-size:15pt;}
+  .bpv{min-width:36px;font-size:9.5pt;}
+  .bpoint{font-size:22pt;line-height:40px;}
+}
+
+/* character encoding extras */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.g4>*{min-width:0;}
+.col-h{font-size:13pt;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;text-align:center;}
+.drag-chip.big{font-size:18pt;padding:6px 18px;font-family:'Lato',sans-serif;}
+.agrid{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;}
+.ag{background:#e3f2fd;border:1px solid #b3d4e8;border-radius:4px;text-align:center;font-size:10.5pt;color:#555;padding:3px 0;line-height:1.25;}
+.ag span{display:block;font-family:'Courier New',monospace;font-weight:700;font-size:15pt;color:#007BA6;}
+.pre{color:#C62828;font-weight:700;}
+.enc-in{width:100%;font-size:18pt;padding:10px 14px;border:2px solid #007BA6;border-radius:6px;font-family:'Lato',sans-serif;}
+.enc-in:focus{outline:none;box-shadow:0 0 0 3px #b3d4e8;}
+.enc-ex{font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;padding:5px 14px;border:2px solid #b3d4e8;border-radius:20px;background:#f0f8ff;color:#007BA6;cursor:pointer;}
+.enc-ex:hover{border-color:#007BA6;}
+.enc-tbl th,.enc-tbl td{padding:6px 8px!important;}
+.enc-tbl .bin{font-size:11pt;padding:1px 3px;letter-spacing:0;}
+.enc-tot{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
+.enc-tot>div{background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;}
+.enc-tot span{font-size:10.5pt;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.03em;}
+.enc-tot strong{font-size:15pt;color:#333;}
+.enc-tot em{font-size:11pt;color:#666;font-style:normal;}
+.enc-tot .hl{background:#e8f5e9;border-color:#81c784;}
+.enc-tot .hl strong{color:#1b5e20;}
+@media (max-width:720px){ .g4,.enc-tot{grid-template-columns:1fr 1fr;} .agrid{grid-template-columns:repeat(7,1fr);} }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;">
+<div style="max-width:960px;margin:0 auto;padding:0 0 80px;">
+
+<!-- HEADER -->
+<div style="background:#007BA6;padding:32px 40px 28px;">
+  <div style="font-size:11pt;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Pearson Edexcel International AS Computer Science &bull; Unit 1 &bull; Topic 2.3.1</div>
+  <div style="font-size:24pt;font-weight:700;color:#ffffff;margin:0 0 6px;">Character Encoding: ASCII, Extended ASCII &amp; Unicode</div>
+  <div style="font-size:14pt;color:rgba(255,255,255,0.88);">Pre-learning &nbsp;|&nbsp; Year 12 Computer Science</div>
+  <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 90 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 6 sections</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 22 interactive activities</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 1 text encoder explorer</span>
+  </div>
+</div>
+
+<!-- CONTENTS -->
+<div style="background:#ffffff;border-bottom:1px solid #d0d0d0;padding:20px 40px;">
+  <div style="font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Contents</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;">
+    <div style="display:flex;align-items:center;gap:8px;font-size:12pt;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>Why We Need Character Encoding</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12pt;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>ASCII</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12pt;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>Extended ASCII</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12pt;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>Unicode</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12pt;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>UTF-8</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12pt;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">6</div>Comparing &amp; Review</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12pt;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>Summary</div>
+  </div>
+</div>
+
+<div style="padding:40px 40px 0;">
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — WHY ENCODING
+══════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+    <div style="font-size:18pt;font-weight:700;color:#007BA6;">Why We Need Character Encoding</div>
+    <div style="margin-left:auto;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~12 minutes</div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:20px 24px;margin-bottom:18px;">
+    <p style="margin:0 0 14px;">A computer can only store and process <strong>binary</strong>. It has no idea what the letter &ldquo;A&rdquo; or the symbol &ldquo;&pound;&rdquo; is. To store text, every <strong>character</strong> (letter, digit, punctuation mark, space, symbol or emoji) is given a unique number called its <strong>character code</strong>. That number is then stored in binary.</p>
+    <p style="margin:0 0 14px;">A <strong>character set</strong> is the complete list of characters a system can represent, together with the code for each one. A <strong>character encoding system</strong> is the agreed set of rules for turning those codes into the bits that are actually stored or sent.</p>
+
+    <div class="g3" style="margin-bottom:16px;">
+      <div style="background:#e3f2fd;border-radius:8px;padding:16px 18px;border-top:4px solid #007BA6;">
+        <div style="font-weight:700;color:#007BA6;font-size:14pt;margin-bottom:8px;">1. Type</div>
+        <p style="margin:0;font-size:12.5pt;">You press <strong>A</strong> on the keyboard.</p>
+      </div>
+      <div style="background:#e8f5e9;border-radius:8px;padding:16px 18px;border-top:4px solid #388e3c;">
+        <div style="font-weight:700;color:#388e3c;font-size:14pt;margin-bottom:8px;">2. Look up</div>
+        <p style="margin:0;font-size:12.5pt;">The character set says A has the code <strong>65</strong>.</p>
+      </div>
+      <div style="background:#f3e5f5;border-radius:8px;padding:16px 18px;border-top:4px solid #9966FF;">
+        <div style="font-weight:700;color:#9966FF;font-size:14pt;margin-bottom:8px;">3. Store</div>
+        <p style="margin:0;font-size:12.5pt;">65 is stored in binary: <span class="bin">1000001</span>.</p>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-bottom:16px;">
+      <div style="background:#e8f5e9;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#388e3c;">Why is a standard needed?</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li>Text is sent between different computers, apps and countries</li><li>The sender and receiver must use the <strong>same</strong> codes, or the text turns into nonsense</li><li>A standard means a file written on one device reads correctly on any other</li></ul></div>
+      <div style="background:#fff3e0;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#e65100;">Bits decide how many characters</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li><em>n</em> bits give 2<sup>n</sup> different codes</li><li>7 bits &rarr; 128 characters</li><li>8 bits &rarr; 256 characters</li><li>More characters need more bits, so text takes more storage</li></ul></div>
+    </div>
+
+    <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:12px 16px;border-radius:0 6px 6px 0;">
+      <strong style="color:#007BA6;">Specification 2.3.1:</strong> For <strong>ASCII / extended ASCII</strong> and <strong>UTF-8 / Unicode</strong> you need to know and understand the definition, function, characteristics, why each is needed, and its benefits and drawbacks.
+    </div>
+  </div>
+
+  <!-- Activity 1 — match -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9654; Activity 1 — Match the term to its definition</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;">Use the dropdowns to match each term to its definition.</div>
+    <div id="match1">
+      <div class="match-row"><div class="match-term">Character</div><select class="match-sel" data-ans="ch"></select></div>
+      <div class="match-row"><div class="match-term">Character code</div><select class="match-sel" data-ans="cc"></select></div>
+      <div class="match-row"><div class="match-term">Character set</div><select class="match-sel" data-ans="cs"></select></div>
+      <div class="match-row"><div class="match-term">Encoding</div><select class="match-sel" data-ans="en"></select></div>
+      <div class="match-row"><div class="match-term">Control character</div><select class="match-sel" data-ans="ctl"></select></div>
+    </div>
+    <button class="match-btn" id="match1-btn" onclick="checkMatch1()">&#10003; Check my answers</button>
+    <div class="match-result" id="match1-res"></div>
+  </div>
+
+  <!-- Activity 2 — MCQ correct=b -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Activity 2 — Multiple choice — why a standard?</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">Ana sends a text file from her laptop to Ben's phone. Why must both devices use the same character encoding?</div>
+    <div id="opts2">
+      <div class="opt" onclick="pickOpt(2,'a',this)">a) So that the file is compressed to a smaller size</div>
+      <div class="opt" onclick="pickOpt(2,'b',this)">b) So that each binary code is turned back into the same character that Ana typed</div>
+      <div class="opt" onclick="pickOpt(2,'c',this)">c) So that the file is encrypted while it is sent</div>
+      <div class="opt" onclick="pickOpt(2,'d',this)">d) So that the phone can display pictures as well as text</div>
+    </div>
+    <div class="fb" id="fb2"></div>
+  </div>
+
+  <!-- Activity 3 — TF -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Activity 3 — True or False?</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;">Click True or False for each statement.</div>
+    <div class="tf-row" id="tf1">
+      <div class="tf-stmt">A computer stores the letter &ldquo;A&rdquo; as a binary number, not as the shape of the letter.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(1,true,true)">True</button><button class="tf-btn" onclick="doTF(1,false,true)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf2">
+      <div class="tf-stmt">A space is not a character, so it does not need a code.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(2,true,false)">True</button><button class="tf-btn" onclick="doTF(2,false,false)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf3">
+      <div class="tf-stmt">Using 8 bits per character allows twice as many characters as using 7 bits.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(3,true,true)">True</button><button class="tf-btn" onclick="doTF(3,false,true)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf4">
+      <div class="tf-stmt">Every character set uses exactly the same number of bits per character.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(4,true,false)">True</button><button class="tf-btn" onclick="doTF(4,false,false)">False</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — ASCII
+══════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+    <div style="font-size:18pt;font-weight:700;color:#007BA6;">ASCII</div>
+    <div style="margin-left:auto;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~18 minutes</div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:20px 24px;margin-bottom:18px;">
+    <p style="margin:0 0 14px;"><strong>ASCII</strong> (American Standard Code for Information Interchange) was published in the 1960s. It is a <strong>7-bit</strong> character set, so it has 2<sup>7</sup> = <strong>128 characters</strong>, with codes 0 to 127. In memory, each character is usually stored in a full byte with a leading 0.</p>
+
+    <div style="overflow-x:auto;margin-bottom:16px;">
+      <table class="cx-tbl" style="min-width:600px;font-size:12.5pt;">
+        <tr><th>Codes</th><th>Characters</th><th>Notes</th></tr>
+        <tr><td class="c">0 &ndash; 31</td><td><strong>Control characters</strong></td><td>Not printed. They control devices, e.g. 8 = backspace, 9 = tab, 10 = line feed, 13 = carriage return</td></tr>
+        <tr><td class="c">32</td><td>Space</td><td>The first printable character</td></tr>
+        <tr><td class="c">48 &ndash; 57</td><td>Digits <code>0</code> to <code>9</code></td><td><code>0</code> = 48, so <code>7</code> = 48 + 7 = 55</td></tr>
+        <tr><td class="c">65 &ndash; 90</td><td>Capitals <code>A</code> to <code>Z</code></td><td><code>A</code> = 65</td></tr>
+        <tr><td class="c">97 &ndash; 122</td><td>Lower case <code>a</code> to <code>z</code></td><td><code>a</code> = 97, exactly 32 more than <code>A</code></td></tr>
+        <tr><td class="c">127</td><td>Delete</td><td>A control character</td></tr>
+      </table>
+    </div>
+
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;">Capital letters A to Z</div>
+    <div class="agrid"><div class="ag"><span>A</span>65</div><div class="ag"><span>B</span>66</div><div class="ag"><span>C</span>67</div><div class="ag"><span>D</span>68</div><div class="ag"><span>E</span>69</div><div class="ag"><span>F</span>70</div><div class="ag"><span>G</span>71</div><div class="ag"><span>H</span>72</div><div class="ag"><span>I</span>73</div><div class="ag"><span>J</span>74</div><div class="ag"><span>K</span>75</div><div class="ag"><span>L</span>76</div><div class="ag"><span>M</span>77</div><div class="ag"><span>N</span>78</div><div class="ag"><span>O</span>79</div><div class="ag"><span>P</span>80</div><div class="ag"><span>Q</span>81</div><div class="ag"><span>R</span>82</div><div class="ag"><span>S</span>83</div><div class="ag"><span>T</span>84</div><div class="ag"><span>U</span>85</div><div class="ag"><span>V</span>86</div><div class="ag"><span>W</span>87</div><div class="ag"><span>X</span>88</div><div class="ag"><span>Y</span>89</div><div class="ag"><span>Z</span>90</div></div>
+
+    <div class="g2" style="margin:16px 0;">
+      <div style="border-left:4px solid #9966FF;background:#f3e5f5;padding:12px 16px;border-radius:0 6px 6px 0;font-size:13pt;">
+        <strong style="color:#9966FF;">Patterns that help:</strong> letters are in alphabetical order, so you can count on from A = 65. Lower case is always <strong>+32</strong>: <code>H</code> = 72, so <code>h</code> = 104. In binary, +32 just switches on one bit: <span class="bin">1001000</span> &rarr; <span class="bin">1101000</span>.
+      </div>
+      <div style="border-left:4px solid #e65100;background:#fff3e0;padding:12px 16px;border-radius:0 6px 6px 0;font-size:13pt;">
+        <strong style="color:#e65100;">Common mistake:</strong> the <em>character</em> <code>5</code> is <strong>not</strong> stored as the number 5. Its code is <strong>53</strong>. That is why a program has to convert text like &ldquo;5&rdquo; into an integer before it can do maths with it.
+      </div>
+    </div>
+
+    <div class="g2">
+      <div style="background:#e8f5e9;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#388e3c;">Benefits</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li>Small: only 7 bits per character</li><li>Simple, and supported by almost every system</li><li>Letters are in order, which makes sorting and case conversion easy</li></ul></div>
+      <div style="background:#ffebee;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#C62828;">Drawbacks</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li>Only 128 characters, mostly for English</li><li>No accented letters (&eacute;, &uuml;), no &pound; or &euro;</li><li>Cannot represent other writing systems, e.g. Arabic, Chinese, Hindi, or emoji</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Activity 4 — type-in -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9000; Activity 4 — Work out the ASCII code</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">Use the table and the patterns above. Type the denary code, or binary where asked.</div>
+    <div class="tap-tip">You get two tries before the answer is shown.</div>
+    <div class="inq-row"><div class="inq-q">a) <code>H</code> (denary)</div><input class="inq" id="in4a" autocomplete="off"><button class="inq-btn" onclick="checkInq('in4a')">Check</button><div class="inq-fb"></div></div>
+    <div class="inq-row"><div class="inq-q">b) <code>h</code> (denary)</div><input class="inq" id="in4b" autocomplete="off"><button class="inq-btn" onclick="checkInq('in4b')">Check</button><div class="inq-fb"></div></div>
+    <div class="inq-row"><div class="inq-q">c) the digit <code>7</code> (denary)</div><input class="inq" id="in4c" autocomplete="off"><button class="inq-btn" onclick="checkInq('in4c')">Check</button><div class="inq-fb"></div></div>
+    <div class="inq-row" style="margin-bottom:0;"><div class="inq-q">d) <code>C</code> as a 7-bit binary code</div><input class="inq" id="in4d" autocomplete="off"><button class="inq-btn" onclick="checkInq('in4d')">Check</button><div class="inq-fb"></div></div>
+  </div>
+
+  <!-- Activity 5 — decode -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9000; Activity 5 — Decode the message</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">Each group is a 7-bit ASCII code. Convert each to denary, look up the character, and type the word. Capital letters matter!</div>
+    <div class="inq-row"><div class="inq-q">a) <span class="bin">1000011</span> <span class="bin">1001111</span> <span class="bin">1000100</span> <span class="bin">1000101</span></div><input class="inq" id="in5a" autocomplete="off"><button class="inq-btn" onclick="checkInq('in5a')">Check</button><div class="inq-fb"></div></div>
+    <div class="inq-row" style="margin-bottom:0;"><div class="inq-q">b) <span class="bin">1100010</span> <span class="bin">1101001</span> <span class="bin">1110100</span></div><input class="inq" id="in5b" autocomplete="off"><button class="inq-btn" onclick="checkInq('in5b')">Check</button><div class="inq-fb"></div></div>
+  </div>
+
+  <!-- Activity 6 — MCQ correct=c -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Activity 6 — Multiple choice — digits as text</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">A user types the characters <code>4</code> and <code>2</code> into a text box. Which ASCII codes are stored?</div>
+    <div id="opts6">
+      <div class="opt" onclick="pickOpt(6,'a',this)">a) 4 and 2</div>
+      <div class="opt" onclick="pickOpt(6,'b',this)">b) 42</div>
+      <div class="opt" onclick="pickOpt(6,'c',this)">c) 52 and 50</div>
+      <div class="opt" onclick="pickOpt(6,'d',this)">d) 100 and 98</div>
+    </div>
+    <div class="fb" id="fb6"></div>
+  </div>
+
+  <!-- Activity 7 — sort -->
+  <div class="act" data-n="7" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#8644; Activity 7 — Sort: printable or control character?</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">Drag each ASCII character into the correct column. Its code is shown in brackets.</div>
+    <div class="tap-tip">Tip: you can also tap a chip and then tap a column to place it.</div>
+    <div class="drag-bank" id="bank7">
+      <div class="drag-chip" draggable="true">Q (81)</div>
+      <div class="drag-chip" draggable="true">Line feed (10)</div>
+      <div class="drag-chip" draggable="true">Space (32)</div>
+      <div class="drag-chip" draggable="true">Backspace (8)</div>
+      <div class="drag-chip" draggable="true">? (63)</div>
+      <div class="drag-chip" draggable="true">Delete (127)</div>
+    </div>
+    <div class="g2" style="margin-bottom:12px;">
+      <div>
+        <div style="font-size:13pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;text-align:center;">Printable</div>
+        <div id="sort7-p" class="sort-zone drag-bank" style="border-color:#007BA6;background:#f0f8ff;min-height:120px;"></div>
+      </div>
+      <div>
+        <div style="font-size:13pt;font-weight:700;color:#e65100;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;text-align:center;">Control</div>
+        <div id="sort7-c" class="sort-zone drag-bank" style="border-color:#e65100;background:#fff8f0;min-height:120px;"></div>
+      </div>
+    </div>
+    <button class="check-btn" id="btn7" onclick="checkSort7()">&#10003; Check my sort</button>
+    <div class="drag-result" id="res7"></div>
+  </div>
+
+  <!-- Activity 8 — word chip correct=c -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Activity 8 — Fill in the gap</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:16px;line-height:1.6;">Standard ASCII uses 7 bits, so it can represent <span style="background:#1e1e2e;color:#fab387;font-family:'Courier New',monospace;padding:2px 10px;border-radius:4px;font-size:13pt;">&#9744;</span> different characters.</div>
+    <div id="opts8w">
+      <span class="wopt" onclick="pickWopt(8,'a',this)">7</span>
+      <span class="wopt" onclick="pickWopt(8,'b',this)">127</span>
+      <span class="wopt" onclick="pickWopt(8,'c',this)">128</span>
+      <span class="wopt" onclick="pickWopt(8,'d',this)">256</span>
+    </div>
+    <div class="fb" id="fb8"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — EXTENDED ASCII
+══════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+    <div style="font-size:18pt;font-weight:700;color:#007BA6;">Extended ASCII</div>
+    <div style="margin-left:auto;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~12 minutes</div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:20px 24px;margin-bottom:18px;">
+    <p style="margin:0 0 14px;">Computers store data in 8-bit bytes, so the 8th bit of an ASCII character was being wasted. <strong>Extended ASCII</strong> uses all <strong>8 bits</strong>, giving 2<sup>8</sup> = <strong>256 characters</strong> (codes 0 to 255).</p>
+    <div class="g2" style="margin-bottom:16px;align-items:start;">
+      <div class="map" style="height:auto;">
+        <div style="background:#007BA6;flex:1;height:auto;padding:14px 6px;flex-direction:column;">0 &ndash; 127<br><span style="font-weight:400;font-size:10.5pt;">same as ASCII</span></div>
+        <div style="background:#9966FF;flex:1;height:auto;padding:14px 6px;flex-direction:column;">128 &ndash; 255<br><span style="font-weight:400;font-size:10.5pt;">extra characters</span></div>
+      </div>
+      <p style="margin:0;font-size:13pt;">The first 128 codes are <strong>identical to ASCII</strong>. The extra 128 hold characters such as &eacute;, &ntilde;, &uuml;, &pound;, &copy;, &frac12; and line-drawing symbols.</p>
+    </div>
+
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;">The code page problem</div>
+    <p style="margin:0 0 10px;font-size:13pt;">There was <strong>no single agreed</strong> set of extra characters. Different countries and companies made different versions, called <strong>code pages</strong>. The same code can mean a different character depending on which code page is in use:</p>
+    <div style="overflow-x:auto;margin-bottom:16px;">
+      <table class="cx-tbl" style="min-width:520px;font-size:12.5pt;">
+        <tr><th>Stored code</th><th>Western European code page</th><th>Cyrillic (Russian) code page</th></tr>
+        <tr><td class="c">233 (<span class="bin">11101001</span>)</td><td class="c" style="font-size:16pt;">&eacute;</td><td class="c" style="font-size:16pt;">&#1081;</td></tr>
+      </table>
+    </div>
+    <p style="margin:0 0 16px;font-size:13pt;">If a file is written with one code page and opened with another, accented letters turn into the wrong symbols. Even with 256 characters there is still no room for languages such as Chinese or Japanese, which have thousands of characters.</p>
+
+    <div class="g2">
+      <div style="background:#e8f5e9;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#388e3c;">Benefits</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li>Twice as many characters as ASCII</li><li>Adds accented letters and symbols for European languages</li><li>Still only 1 byte per character</li><li>Backward compatible: ASCII text is unchanged</li></ul></div>
+      <div style="background:#ffebee;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#C62828;">Drawbacks</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li>Codes 128&ndash;255 are not standard: they depend on the code page</li><li>Text can display wrongly on another computer</li><li>256 characters are still far too few for many languages</li><li>Can't mix, for example, Greek and Russian in one file</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Activity 9 — MCQ correct=d -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Activity 9 — Multiple choice — what went wrong?</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">A French menu saved in extended ASCII shows &ldquo;caf&#1081;&rdquo; instead of &ldquo;caf&eacute;&rdquo; when opened on a computer in Moscow. What is the most likely cause?</div>
+    <div id="opts9">
+      <div class="opt" onclick="pickOpt(9,'a',this)">a) The file was damaged when it was sent</div>
+      <div class="opt" onclick="pickOpt(9,'b',this)">b) Extended ASCII can't store accented letters at all</div>
+      <div class="opt" onclick="pickOpt(9,'c',this)">c) The Moscow computer uses 7-bit ASCII</div>
+      <div class="opt" onclick="pickOpt(9,'d',this)">d) The two computers use different code pages, so code 233 is read as a different character</div>
+    </div>
+    <div class="fb" id="fb9"></div>
+  </div>
+
+  <!-- Activity 10 — type-in -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9000; Activity 10 — Storage calculations</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:12px;line-height:1.5;">Type a number for each answer.</div>
+    <div class="inq-row"><div class="inq-q">a) How many <strong>extra</strong> characters does extended ASCII have compared with standard ASCII?</div><input class="inq" id="in10a" autocomplete="off"><button class="inq-btn" onclick="checkInq('in10a')">Check</button><div class="inq-fb"></div></div>
+    <div class="inq-row"><div class="inq-q">b) How many <strong>bits</strong> are needed to store the word <code>Computer</code> in 7-bit ASCII?</div><input class="inq" id="in10b" autocomplete="off"><button class="inq-btn" onclick="checkInq('in10b')">Check</button><div class="inq-fb"></div></div>
+    <div class="inq-row" style="margin-bottom:0;"><div class="inq-q">c) How many <strong>bits</strong> are needed to store <code>Hello World</code> (including the space) in extended ASCII?</div><input class="inq" id="in10c" autocomplete="off"><button class="inq-btn" onclick="checkInq('in10c')">Check</button><div class="inq-fb"></div></div>
+  </div>
+
+  <!-- Activity 11 — TF -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Activity 11 — True or False?</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;">Click True or False for each statement about extended ASCII.</div>
+    <div class="tf-row" id="tf5">
+      <div class="tf-stmt">In extended ASCII, the letter <code>A</code> still has the code 65.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(5,true,true)">True</button><button class="tf-btn" onclick="doTF(5,false,true)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf6">
+      <div class="tf-stmt">Code 233 means the same character on every computer in the world.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(6,true,false)">True</button><button class="tf-btn" onclick="doTF(6,false,false)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf7">
+      <div class="tf-stmt">Extended ASCII has enough codes to represent all Chinese characters.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(7,true,false)">True</button><button class="tf-btn" onclick="doTF(7,false,false)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf8">
+      <div class="tf-stmt">Extended ASCII still uses only one byte per character.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(8,true,true)">True</button><button class="tf-btn" onclick="doTF(8,false,true)">False</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — UNICODE
+══════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+    <div style="font-size:18pt;font-weight:700;color:#007BA6;">Unicode</div>
+    <div style="margin-left:auto;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~15 minutes</div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:20px 24px;margin-bottom:18px;">
+    <p style="margin:0 0 14px;"><strong>Unicode</strong> is an international standard character set that aims to include <strong>every character from every writing system</strong> in the world, plus symbols and emoji. It replaced the many incompatible code pages with <strong>one</strong> agreed list.</p>
+    <p style="margin:0 0 14px;">Each character is given a unique number called a <strong>code point</strong>, written as <strong>U+</strong> followed by a hexadecimal number. There is room for over 1.1 million code points, and around 150&thinsp;000 characters have been assigned so far.</p>
+
+    <div style="overflow-x:auto;margin-bottom:16px;">
+      <table class="cx-tbl" style="min-width:600px;font-size:12.5pt;">
+        <tr><th>Character</th><th>Code point</th><th>Denary</th><th>Script</th></tr>
+        <tr><td class="c" style="font-size:16pt;">A</td><td class="m">U+0041</td><td class="c">65</td><td>Latin (same as ASCII)</td></tr>
+        <tr><td class="c" style="font-size:16pt;">&#937;</td><td class="m">U+03A9</td><td class="c">937</td><td>Greek</td></tr>
+        <tr><td class="c" style="font-size:16pt;">&#1593;</td><td class="m">U+0639</td><td class="c">1593</td><td>Arabic</td></tr>
+        <tr><td class="c" style="font-size:16pt;">&#2309;</td><td class="m">U+0905</td><td class="c">2309</td><td>Devanagari (Hindi)</td></tr>
+        <tr><td class="c" style="font-size:16pt;">&#20013;</td><td class="m">U+4E2D</td><td class="c">20013</td><td>Chinese</td></tr>
+        <tr><td class="c" style="font-size:16pt;">&#128512;</td><td class="m">U+1F600</td><td class="c">128512</td><td>Emoji</td></tr>
+      </table>
+    </div>
+
+    <div class="g2" style="margin-bottom:16px;">
+      <div style="border-left:4px solid #9966FF;background:#f3e5f5;padding:12px 16px;border-radius:0 6px 6px 0;font-size:13pt;">
+        <strong style="color:#9966FF;">Backward compatible:</strong> the first 128 Unicode code points are exactly the same as ASCII. U+0041 is hex 41 = 65 = <code>A</code>, just as in ASCII.
+      </div>
+      <div style="border-left:4px solid #e65100;background:#fff3e0;padding:12px 16px;border-radius:0 6px 6px 0;font-size:13pt;">
+        <strong style="color:#e65100;">Character set vs encoding:</strong> Unicode says <em>which number</em> each character has. An <strong>encoding</strong> such as <strong>UTF-8</strong>, UTF-16 or UTF-32 says <em>how that number is stored</em> in bytes (Section 5).
+      </div>
+    </div>
+
+    <div class="g2">
+      <div style="background:#e8f5e9;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#388e3c;">Benefits</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li>One universal standard: text looks the same on every device</li><li>Covers almost every language, so software can be used worldwide</li><li>Text in many languages can be mixed in one document</li><li>Plenty of room to add new characters and emoji</li></ul></div>
+      <div style="background:#ffebee;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#C62828;">Drawbacks</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li>Characters need more than one byte, so text can take more storage</li><li>More complex for software to process</li><li>Older systems built for ASCII may not support it</li><li>A font must contain the character to display it</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Activity 12 — match code points -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9654; Activity 12 — Match the code point to the character</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;">Use the dropdowns to match each Unicode code point to its character.</div>
+    <div class="tap-tip">Hint: the first two match ASCII, so convert the hex to denary (hex 41 = 4 &times; 16 + 1). The others are in the table above.</div>
+    <div id="match2">
+      <div class="match-row"><div class="match-term">U+0042</div><select class="match-sel" data-ans="B"></select></div>
+      <div class="match-row"><div class="match-term">U+0062</div><select class="match-sel" data-ans="b"></select></div>
+      <div class="match-row"><div class="match-term">U+03A9</div><select class="match-sel" data-ans="om"></select></div>
+      <div class="match-row"><div class="match-term">U+4E2D</div><select class="match-sel" data-ans="zh"></select></div>
+      <div class="match-row"><div class="match-term">U+1F600</div><select class="match-sel" data-ans="em"></select></div>
+    </div>
+    <button class="match-btn" id="match2-btn" onclick="checkMatch2()">&#10003; Check my answers</button>
+    <div class="match-result" id="match2-res"></div>
+  </div>
+
+  <!-- Activity 13 — MCQ correct=a -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Activity 13 — Multiple choice — why Unicode?</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">Which statement best explains why Unicode was needed?</div>
+    <div id="opts13">
+      <div class="opt" onclick="pickOpt(13,'a',this)">a) ASCII and extended ASCII could not represent most of the world's languages, and code pages caused text to display wrongly between computers</div>
+      <div class="opt" onclick="pickOpt(13,'b',this)">b) ASCII used too much storage for English text</div>
+      <div class="opt" onclick="pickOpt(13,'c',this)">c) Unicode makes text files smaller than ASCII</div>
+      <div class="opt" onclick="pickOpt(13,'d',this)">d) ASCII could not store capital letters</div>
+    </div>
+    <div class="fb" id="fb13"></div>
+  </div>
+
+  <!-- Activity 14 — word chip correct=b -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Activity 14 — Fill in the gap</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:16px;line-height:1.6;">In Unicode, the unique number given to each character, such as U+0041, is called a <span style="background:#1e1e2e;color:#fab387;font-family:'Courier New',monospace;padding:2px 10px;border-radius:4px;font-size:13pt;">&#9744;</span>.</div>
+    <div id="opts14w">
+      <span class="wopt" onclick="pickWopt(14,'a',this)">code page</span>
+      <span class="wopt" onclick="pickWopt(14,'b',this)">code point</span>
+      <span class="wopt" onclick="pickWopt(14,'c',this)">glyph</span>
+      <span class="wopt" onclick="pickWopt(14,'d',this)">byte</span>
+    </div>
+    <div class="fb" id="fb14"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5 — UTF-8
+══════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>
+    <div style="font-size:18pt;font-weight:700;color:#007BA6;">UTF-8</div>
+    <div style="margin-left:auto;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~18 minutes</div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:20px 24px;margin-bottom:18px;">
+    <p style="margin:0 0 14px;"><strong>UTF-8</strong> (Unicode Transformation Format &ndash; 8-bit) is the most widely used way of encoding Unicode, and is used by almost all web pages. It is a <strong>variable-length</strong> encoding: each character uses <strong>1, 2, 3 or 4 bytes</strong>, depending on its code point. Common characters use fewer bytes.</p>
+
+    <div style="overflow-x:auto;margin-bottom:16px;">
+      <table class="cx-tbl" style="min-width:640px;font-size:12.5pt;">
+        <tr><th>Bytes</th><th>Code points</th><th>Examples</th><th>Byte pattern</th></tr>
+        <tr><td class="c"><strong>1</strong></td><td>U+0000 &ndash; U+007F</td><td>All ASCII: <code>A</code> <code>z</code> <code>7</code> <code>?</code></td><td class="m" style="font-size:11.5pt;"><span class="pre">0</span>xxxxxxx</td></tr>
+        <tr><td class="c"><strong>2</strong></td><td>U+0080 &ndash; U+07FF</td><td>&eacute; &pound; &ntilde; &#937; &#1593;</td><td class="m" style="font-size:11.5pt;"><span class="pre">110</span>xxxxx <span class="pre">10</span>xxxxxx</td></tr>
+        <tr><td class="c"><strong>3</strong></td><td>U+0800 &ndash; U+FFFF</td><td>&euro; &#2309; &#20013; &#12354;</td><td class="m" style="font-size:11.5pt;"><span class="pre">1110</span>xxxx <span class="pre">10</span>xxxxxx <span class="pre">10</span>xxxxxx</td></tr>
+        <tr><td class="c"><strong>4</strong></td><td>U+10000 &ndash; U+10FFFF</td><td>Emoji &#128512; &#127881;</td><td class="m" style="font-size:11.5pt;"><span class="pre">11110</span>xxx <span class="pre">10</span>xxxxxx &times; 3</td></tr>
+      </table>
+    </div>
+    <p style="margin:0 0 16px;font-size:13pt;">The <span class="pre">red prefix bits</span> tell the computer how many bytes belong to each character, so it always knows where one character ends and the next begins. The <code>x</code> bits hold the code point itself.</p>
+
+    <!-- EXPLORER -->
+    <div class="explorer">
+      <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:8px;">&#9881; Text encoder explorer</div>
+      <p style="margin:0 0 10px;font-size:12.5pt;">Type any text, including accents, symbols or emoji (Windows: <strong>Win + .</strong>, Mac: <strong>Ctrl + Cmd + Space</strong>). See each character's code point and UTF-8 bytes, and compare how much storage each system needs.</p>
+      <input type="text" class="enc-in" id="enc-in" value="Café €5 😀" autocomplete="off" spellcheck="false">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px;">
+        <button type="button" class="enc-ex" data-t="Hello">Hello</button>
+        <button type="button" class="enc-ex" data-t="naïve £20">naïve £20</button>
+        <button type="button" class="enc-ex" data-t="Ωμέγα">Ωμέγα</button>
+        <button type="button" class="enc-ex" data-t="中文">中文</button>
+        <button type="button" class="enc-ex" data-t="🎉👍">🎉👍</button>
+      </div>
+      <div id="enc-out"></div>
+    </div>
+
+    <div class="g2">
+      <div style="background:#e8f5e9;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#388e3c;">Benefits of UTF-8</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li><strong>Backward compatible</strong>: ASCII text is stored byte-for-byte the same</li><li>English text uses only 1 byte per character, so it is space-efficient</li><li>Can still encode every Unicode character</li><li>The standard for the web and email, so it works everywhere</li></ul></div>
+      <div style="background:#ffebee;border-radius:8px;padding:14px 16px;font-size:13pt;"><strong style="color:#C62828;">Drawbacks of UTF-8</strong><ul style="margin:6px 0 0;padding-left:1.2em;"><li>Characters are different lengths, so you can't jump straight to the 100th character</li><li>Many non-Latin scripts, e.g. Chinese, need 3 bytes per character</li><li>More complex to process than a fixed-length code</li></ul></div>
+    </div>
+  </div>
+
+  <!-- Activity 15 — type-in bytes -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9000; Activity 15 — How many bytes in UTF-8?</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">Use the byte table above to work out how many bytes each string needs in UTF-8. Don't use the explorer until you've tried!</div>
+    <div class="tap-tip">&eacute; and &pound; are 2-byte characters; &euro; is 3 bytes; emoji are 4 bytes.</div>
+    <div class="inq-row"><div class="inq-q">a) <code>Café</code></div><input class="inq" id="in15a" autocomplete="off"><button class="inq-btn" onclick="checkInq('in15a')">Check</button><div class="inq-fb"></div></div>
+    <div class="inq-row"><div class="inq-q">b) <code>£5</code></div><input class="inq" id="in15b" autocomplete="off"><button class="inq-btn" onclick="checkInq('in15b')">Check</button><div class="inq-fb"></div></div>
+    <div class="inq-row"><div class="inq-q">c) <code>€10</code></div><input class="inq" id="in15c" autocomplete="off"><button class="inq-btn" onclick="checkInq('in15c')">Check</button><div class="inq-fb"></div></div>
+    <div class="inq-row" style="margin-bottom:0;"><div class="inq-q">d) <code>Hi&#128512;</code></div><input class="inq" id="in15d" autocomplete="off"><button class="inq-btn" onclick="checkInq('in15d')">Check</button><div class="inq-fb"></div></div>
+  </div>
+
+  <!-- Activity 16 — 4-col sort -->
+  <div class="act" data-n="16" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#8644; Activity 16 — Sort by UTF-8 size</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">Drag each character into the column for the number of bytes it needs in UTF-8. Two go in each column.</div>
+    <div class="drag-bank" id="bank16" style="font-size:16pt;">
+      <div class="drag-chip big" draggable="true">€</div>
+      <div class="drag-chip big" draggable="true">A</div>
+      <div class="drag-chip big" draggable="true">🎉</div>
+      <div class="drag-chip big" draggable="true">é</div>
+      <div class="drag-chip big" draggable="true">中</div>
+      <div class="drag-chip big" draggable="true">?</div>
+      <div class="drag-chip big" draggable="true">£</div>
+      <div class="drag-chip big" draggable="true">😀</div>
+    </div>
+    <div class="g4" style="margin-bottom:12px;">
+      <div><div class="col-h" style="color:#007BA6;">1 byte</div><div id="sort16-1" class="sort-zone drag-bank" style="border-color:#007BA6;background:#f0f8ff;min-height:110px;"></div></div>
+      <div><div class="col-h" style="color:#388e3c;">2 bytes</div><div id="sort16-2" class="sort-zone drag-bank" style="border-color:#388e3c;background:#f0f8f0;min-height:110px;"></div></div>
+      <div><div class="col-h" style="color:#9966FF;">3 bytes</div><div id="sort16-3" class="sort-zone drag-bank" style="border-color:#9966FF;background:#f8f0ff;min-height:110px;"></div></div>
+      <div><div class="col-h" style="color:#e65100;">4 bytes</div><div id="sort16-4" class="sort-zone drag-bank" style="border-color:#e65100;background:#fff8f0;min-height:110px;"></div></div>
+    </div>
+    <button class="check-btn" id="btn16" onclick="checkSort16()">&#10003; Check my sort</button>
+    <div class="drag-result" id="res16"></div>
+  </div>
+
+  <!-- Activity 17 — MCQ correct=b -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Activity 17 — Multiple choice — backward compatibility</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">An old program reads text files in ASCII. A new program saves an English-only report in UTF-8. Can the old program read it correctly?</div>
+    <div id="opts17">
+      <div class="opt" onclick="pickOpt(17,'a',this)">a) No, because UTF-8 always uses 4 bytes per character</div>
+      <div class="opt" onclick="pickOpt(17,'b',this)">b) Yes, because UTF-8 stores ASCII characters as a single byte with exactly the same code</div>
+      <div class="opt" onclick="pickOpt(17,'c',this)">c) Yes, but only if the report uses no capital letters</div>
+      <div class="opt" onclick="pickOpt(17,'d',this)">d) No, because Unicode code points are written in hexadecimal</div>
+    </div>
+    <div class="fb" id="fb17"></div>
+  </div>
+
+  <!-- Activity 18 — TF -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Activity 18 — True or False?</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;">Click True or False for each statement about UTF-8.</div>
+    <div class="tf-row" id="tf9">
+      <div class="tf-stmt">In UTF-8, every character takes exactly the same number of bytes.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(9,true,false)">True</button><button class="tf-btn" onclick="doTF(9,false,false)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf10">
+      <div class="tf-stmt">Unicode is a character set; UTF-8 is a way of encoding it.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(10,true,true)">True</button><button class="tf-btn" onclick="doTF(10,false,true)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf11">
+      <div class="tf-stmt">A UTF-8 file of Chinese text usually takes more bytes than the same number of English characters.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(11,true,true)">True</button><button class="tf-btn" onclick="doTF(11,false,true)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf12">
+      <div class="tf-stmt">A UTF-8 byte starting with <span class="bin">0</span> is always a complete 1-byte character.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="doTF(12,true,true)">True</button><button class="tf-btn" onclick="doTF(12,false,true)">False</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6 — REVIEW
+══════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">6</div>
+    <div style="font-size:18pt;font-weight:700;color:#007BA6;">Comparing &amp; Review</div>
+    <div style="margin-left:auto;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~15 minutes</div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:20px 24px;margin-bottom:18px;">
+    <div style="overflow-x:auto;margin-bottom:16px;">
+      <table class="cx-tbl" style="font-size:12pt;min-width:660px;">
+        <tr><th></th><th>ASCII</th><th>Extended ASCII</th><th>Unicode (UTF-8)</th></tr>
+        <tr><td style="font-weight:700;">Bits per character</td><td>7</td><td>8</td><td>8, 16, 24 or 32 (1&ndash;4 bytes)</td></tr>
+        <tr><td style="font-weight:700;">Number of characters</td><td>128</td><td>256</td><td>Over 1.1 million possible</td></tr>
+        <tr><td style="font-weight:700;">Languages</td><td>English only</td><td>English plus one group of European languages at a time</td><td>Almost every language, plus symbols and emoji</td></tr>
+        <tr><td style="font-weight:700;">Same everywhere?</td><td>Yes</td><td>No: codes 128&ndash;255 depend on the code page</td><td>Yes: one universal standard</td></tr>
+        <tr><td style="font-weight:700;">Main benefit</td><td>Small and simple</td><td>More symbols, still 1 byte</td><td>Universal and ASCII-compatible</td></tr>
+        <tr><td style="font-weight:700;">Main drawback</td><td>Too few characters</td><td>Code pages clash</td><td>More storage for non-English text; more complex</td></tr>
+      </table>
+    </div>
+    <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:12px 16px;border-radius:0 6px 6px 0;">
+      <strong style="color:#007BA6;">Exam tip:</strong> when asked to compare encodings, link the <strong>number of bits</strong> to the <strong>number of characters</strong>, and the number of characters to <strong>which languages</strong> can be represented. Then give the storage trade-off.
+    </div>
+  </div>
+
+  <!-- Activity 19 — 3-col sort -->
+  <div class="act" data-n="19" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#8644; Activity 19 — Sort the characteristics</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">Drag each characteristic into the system it describes best.</div>
+    <div class="drag-bank long-chips" id="bank19">
+      <div class="drag-chip" draggable="true">Uses 1 to 4 bytes per character</div>
+      <div class="drag-chip" draggable="true">Uses 7 bits per character</div>
+      <div class="drag-chip" draggable="true">Codes 128–255 depend on the code page</div>
+      <div class="drag-chip" draggable="true">Can represent emoji and Chinese characters</div>
+      <div class="drag-chip" draggable="true">Only 128 characters in total</div>
+      <div class="drag-chip" draggable="true">Uses 8 bits to give 256 characters</div>
+    </div>
+    <div class="g3" style="margin-bottom:12px;">
+      <div><div class="col-h" style="color:#007BA6;">ASCII</div><div id="sort19-a" class="sort-zone drag-bank" style="border-color:#007BA6;background:#f0f8ff;min-height:130px;"></div></div>
+      <div><div class="col-h" style="color:#9966FF;">Extended ASCII</div><div id="sort19-e" class="sort-zone drag-bank" style="border-color:#9966FF;background:#f8f0ff;min-height:130px;"></div></div>
+      <div><div class="col-h" style="color:#388e3c;">Unicode / UTF-8</div><div id="sort19-u" class="sort-zone drag-bank" style="border-color:#388e3c;background:#f0f8f0;min-height:130px;"></div></div>
+    </div>
+    <button class="check-btn" id="btn19" onclick="checkSort19()">&#10003; Check my sort</button>
+    <div class="drag-result" id="res19"></div>
+  </div>
+
+  <!-- Activity 20 — match -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9654; Activity 20 — Review: match the term to its definition</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;">Use the dropdowns to match each term to its definition.</div>
+    <div id="match3">
+      <div class="match-row"><div class="match-term">ASCII</div><select class="match-sel" data-ans="as"></select></div>
+      <div class="match-row"><div class="match-term">Extended ASCII</div><select class="match-sel" data-ans="ex"></select></div>
+      <div class="match-row"><div class="match-term">Code page</div><select class="match-sel" data-ans="cp"></select></div>
+      <div class="match-row"><div class="match-term">Unicode</div><select class="match-sel" data-ans="un"></select></div>
+      <div class="match-row"><div class="match-term">UTF-8</div><select class="match-sel" data-ans="u8"></select></div>
+      <div class="match-row"><div class="match-term">Backward compatible</div><select class="match-sel" data-ans="bc"></select></div>
+    </div>
+    <button class="match-btn" id="match3-btn" onclick="checkMatch3()">&#10003; Check my answers</button>
+    <div class="match-result" id="match3-res"></div>
+  </div>
+
+  <!-- Activity 21 — MCQ correct=c -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Activity 21 — Multiple choice — choose the encoding</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">A school in Dubai is building a website for parents. Pages must show English and Arabic, and teachers like to add emoji to news posts. Which encoding should the developers use?</div>
+    <div id="opts21">
+      <div class="opt" onclick="pickOpt(21,'a',this)">a) 7-bit ASCII, because it uses the least storage</div>
+      <div class="opt" onclick="pickOpt(21,'b',this)">b) Extended ASCII with an Arabic code page</div>
+      <div class="opt" onclick="pickOpt(21,'c',this)">c) UTF-8, because it can encode English, Arabic and emoji together and works in every browser</div>
+      <div class="opt" onclick="pickOpt(21,'d',this)">d) Two separate websites, one in ASCII and one in extended ASCII</div>
+    </div>
+    <div class="fb" id="fb21"></div>
+  </div>
+
+  <!-- Activity 22 — paragraph -->
+  <div class="act" data-n="22" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Activity 22 — Review: fill in the gaps</div>
+    <div style="font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">Drag a word into each gap to complete the paragraph. Three chips are not needed.</div>
+    <div class="drag-bank" id="bank22">
+      <div class="drag-chip" draggable="true">code page</div>
+      <div class="drag-chip" draggable="true">font</div>
+      <div class="drag-chip" draggable="true">7</div>
+      <div class="drag-chip" draggable="true">UTF-8</div>
+      <div class="drag-chip" draggable="true">compiler</div>
+      <div class="drag-chip" draggable="true">128</div>
+      <div class="drag-chip" draggable="true">code point</div>
+      <div class="drag-chip" draggable="true">16</div>
+      <div class="drag-chip" draggable="true">backward compatible</div>
+      <div class="drag-chip" draggable="true">Unicode</div>
+    </div>
+    <div style="background:#fff;border:1px solid #d0d0d0;border-radius:6px;padding:16px 20px;font-size:14pt;line-height:2.6;">
+      ASCII uses <span id="dz22a" class="drop-zone"></span> bits to represent <span id="dz22b" class="drop-zone"></span> characters. Extended ASCII adds an extra bit, giving 256 characters, but codes 128&ndash;255 change depending on the <span id="dz22c" class="drop-zone"></span>. <span id="dz22d" class="drop-zone"></span> solves this by giving every character in every writing system a unique <span id="dz22e" class="drop-zone"></span>. <span id="dz22f" class="drop-zone"></span> stores these using 1 to 4 bytes, and because its first 128 codes match ASCII, it is <span id="dz22g" class="drop-zone"></span>.
+    </div>
+    <button class="check-btn" id="btn22" onclick="checkDrop22()">&#10003; Check my answers</button>
+    <div class="drag-result" id="res22"></div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div style="background:#007BA6;border-radius:8px;padding:28px 32px;margin-bottom:20px;">
+  <div style="font-size:16pt;font-weight:700;color:#ffffff;margin-bottom:16px;">&#10003; Summary — Topic 2.3.1: Character Encoding Systems</div>
+  <div class="g2" style="gap:10px;">
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-size:13pt;color:#fff;line-height:1.6;"><strong>Why needed:</strong> computers only store binary, so each character is given a code. Sender and receiver must use the same standard or text becomes nonsense.</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-size:13pt;color:#fff;line-height:1.6;"><strong>ASCII:</strong> 7 bits, 128 characters: control codes, digits (48&ndash;57), A&ndash;Z (65&ndash;90), a&ndash;z (97&ndash;122). Small and simple, but English only.</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-size:13pt;color:#fff;line-height:1.6;"><strong>Extended ASCII:</strong> 8 bits, 256 characters. Adds accents and symbols, but codes 128&ndash;255 depend on the code page, so text can display wrongly.</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-size:13pt;color:#fff;line-height:1.6;"><strong>Unicode:</strong> one universal character set giving every character a code point (e.g. U+0041). Covers almost every language and emoji; the first 128 match ASCII.</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-size:13pt;color:#fff;line-height:1.6;"><strong>UTF-8:</strong> a variable-length encoding of Unicode using 1&ndash;4 bytes. ASCII characters use 1 byte, so it is backward compatible and efficient for English.</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-size:13pt;color:#fff;line-height:1.6;"><strong>Trade-off:</strong> more characters need more bits. Unicode is universal but takes more storage for non-English text and is more complex to process.</div>
+  </div>
+</div>
+
+</div></div>
+<script>
+// ══════════════════════════════════════════════════
+//  MATCH DROPDOWNS
+// ══════════════════════════════════════════════════
+var MATCH_OPTS = {
+  match1: [
+    ['en','The agreed rules for turning character codes into the bits that are stored or sent'],
+    ['ctl','A code that controls a device or layout, such as a line feed, and is not printed'],
+    ['ch','A single letter, digit, punctuation mark, space or symbol'],
+    ['cs','The complete list of characters a system can represent, with a code for each'],
+    ['cc','The unique number given to one character']
+  ],
+  match2: [
+    ['zh','中'], ['b','b'], ['em','😀'], ['B','B'], ['om','Ω']
+  ],
+  match3: [
+    ['u8','A variable-length encoding that stores each Unicode character in 1 to 4 bytes'],
+    ['cp','A version of extended ASCII that decides what codes 128–255 mean'],
+    ['as','A 7-bit character set with 128 characters'],
+    ['bc','Able to read data made for an older system without changing it'],
+    ['ex','An 8-bit character set with 256 characters'],
+    ['un','A universal character set that gives every character in every writing system a code point']
+  ]
+};
+Object.keys(MATCH_OPTS).forEach(function(id) {
+  document.querySelectorAll('#' + id + ' .match-sel').forEach(function(sel) {
+    var h = '<option value="">— choose —</option>';
+    MATCH_OPTS[id].forEach(function(o){ h += '<option value="' + o[0] + '">' + o[1] + '</option>'; });
+    sel.innerHTML = h;
+  });
+});
+function checkMatch1() {
+  runMatch('match1','match1-btn','match1-res',
+    'All correct! A <strong>character</strong> gets a <strong>character code</strong>; the <strong>character set</strong> is the full list; the <strong>encoding</strong> says how codes become bits; <strong>control characters</strong> are not printed.',
+    'One or more are wrong. Remember: the character <em>set</em> is the whole list; the character <em>code</em> is one number.');
+}
+function checkMatch2() {
+  runMatch('match2','match2-btn','match2-res',
+    'All correct! Hex 42 = 66 = <code>B</code> and hex 62 = 98 = <code>b</code>, exactly as in ASCII. The others come from other scripts and from emoji.',
+    'One or more are wrong. Hex 42 = 4 &times; 16 + 2 = 66, and hex 62 = 6 &times; 16 + 2 = 98. Use the Unicode table for the rest.');
+}
+function checkMatch3() {
+  runMatch('match3','match3-btn','match3-res',
+    'All six correct! You know the key character encoding vocabulary.',
+    'One or more are wrong. Unicode is the <em>list of code points</em>; UTF-8 is <em>how they are stored</em>.');
+}
+
+// ══════════════════════════════════════════════════
+//  MCQ
+// ══════════════════════════════════════════════════
+var mcqChosen = {};
+var MCQ_CORRECT = { 2:'b', 6:'c', 9:'d', 13:'a', 17:'b', 21:'c' };
+var MCQ_FB = {
+  2:{
+    ok:'&#10003; Correct! The file is just binary codes. If both devices use the same encoding, each code turns back into the character Ana typed.',
+    a:'&#10007; Encoding isn\'t about compression. Both devices must agree which code means which character.',
+    c:'&#10007; Encryption is a different process. The point of a shared encoding is that each code means the same character on both devices.',
+    d:'&#10007; Character encoding is about text. Both devices must agree which code means which character.'
+  },
+  6:{
+    ok:'&#10003; Correct! Digits are characters too. <code>0</code> = 48, so <code>4</code> = 52 and <code>2</code> = 50. The program must convert the text &ldquo;42&rdquo; into the integer 42 before doing maths.',
+    a:'&#10007; That would store the <em>numbers</em> 4 and 2, which are control codes in ASCII. The digit characters start at 48: <code>4</code> = 52, <code>2</code> = 50.',
+    b:'&#10007; Each character is stored separately. <code>4</code> = 52 and <code>2</code> = 50.',
+    d:'&#10007; 100 and 98 are the codes for <code>d</code> and <code>b</code>. Digits start at 48: <code>4</code> = 52, <code>2</code> = 50.'
+  },
+  9:{
+    ok:'&#10003; Correct! Code 233 is &eacute; in the Western European code page but &#1081; in the Cyrillic code page. The bytes are fine; they are just read with the wrong code page.',
+    a:'&#10007; Only the accented letter changed, and it changed to a valid Cyrillic letter. That points to a different <strong>code page</strong>, not damage.',
+    b:'&#10007; Extended ASCII can store &eacute; (code 233 in the Western code page). The problem is the other computer\'s <strong>code page</strong>.',
+    c:'&#10007; 7-bit ASCII has no code 233, so it couldn\'t show &#1081; either. The computer is using a different <strong>code page</strong>.'
+  },
+  13:{
+    ok:'&#10003; Correct! ASCII was built for English, and extended ASCII\'s code pages clashed. Unicode gives one universal code for every character.',
+    b:'&#10007; ASCII is actually very compact for English. Unicode was needed for <em>other languages</em> and to end code-page clashes.',
+    c:'&#10007; Unicode text is usually the same size or <em>larger</em>. It was needed to cover all languages in one standard.',
+    d:'&#10007; ASCII has capitals (65&ndash;90). Its problem was having too few characters for other languages.'
+  },
+  17:{
+    ok:'&#10003; Correct! In UTF-8, every ASCII character is one byte with the same code as in ASCII, so English-only UTF-8 text is identical to ASCII text.',
+    a:'&#10007; UTF-8 is variable-length. ASCII characters use just <strong>1</strong> byte with the same code, so the old program can read it.',
+    c:'&#10007; Capitals are ASCII characters too (65&ndash;90), so they are stored exactly as in ASCII.',
+    d:'&#10007; Hex is only how we <em>write</em> code points. The stored bytes for English text are identical to ASCII.'
+  },
+  21:{
+    ok:'&#10003; Correct! UTF-8 can mix any Unicode characters in one page, including Arabic and emoji, and it is the standard for the web.',
+    a:'&#10007; 7-bit ASCII has no Arabic letters or emoji. UTF-8 can encode all of them.',
+    b:'&#10007; An Arabic code page gives English and Arabic, but no emoji, and pages could display wrongly on computers with other code pages. UTF-8 is the better choice.',
+    d:'&#10007; Neither ASCII nor extended ASCII can show emoji. UTF-8 handles everything in one site.'
+  }
+};
+
+// ══════════════════════════════════════════════════
+//  WORD CHIPS
+// ══════════════════════════════════════════════════
+var woptChosen = {};
+var WOPT_CORRECT = { 8:'c', 14:'b' };
+var WOPT_FB = {
+  8:{
+    ok:'&#10003; Correct! 2<sup>7</sup> = <strong>128</strong> characters, with codes 0 to 127.',
+    a:'&#10007; 7 is the number of bits. 7 bits give 2<sup>7</sup> = <strong>128</strong> characters.',
+    b:'&#10007; 127 is the <em>largest code</em>. Because the codes start at 0, there are <strong>128</strong> characters.',
+    d:'&#10007; 256 needs 8 bits (extended ASCII). 7 bits give <strong>128</strong>.'
+  },
+  14:{
+    ok:'&#10003; Correct! Each character has a unique <strong>code point</strong>, such as U+0041 for <code>A</code>.',
+    a:'&#10007; A code page belongs to extended ASCII. In Unicode, each character has a <strong>code point</strong>.',
+    c:'&#10007; A glyph is the drawn shape of a character in a font. Its number is its <strong>code point</strong>.',
+    d:'&#10007; A byte is 8 bits of storage. The character\'s Unicode number is its <strong>code point</strong>.'
+  }
+};
+
+// ══════════════════════════════════════════════════
+//  TRUE / FALSE
+// ══════════════════════════════════════════════════
+var TF_DATA = {
+  1:{ ok:'&#10003; True! It stores the character code (65) in binary. The shape is drawn later by a font.', bad:'&#10007; This is True. Only the code is stored; a font draws the shape.' },
+  2:{ ok:'&#10003; Correct — False! A space is a character with its own code (32 in ASCII).', bad:'&#10007; This is False. A space is a character: ASCII code 32.' },
+  3:{ ok:'&#10003; True! 2<sup>7</sup> = 128 and 2<sup>8</sup> = 256. Each extra bit doubles the number of codes.', bad:'&#10007; This is True. 128 &times; 2 = 256: each extra bit doubles the codes.' },
+  4:{ ok:'&#10003; Correct — False! ASCII uses 7 bits, extended ASCII 8, and UTF-8 between 8 and 32.', bad:'&#10007; This is False. Different character sets use different numbers of bits.' },
+  5:{ ok:'&#10003; True! Codes 0&ndash;127 in extended ASCII are identical to ASCII.', bad:'&#10007; This is True. Extended ASCII keeps all the ASCII codes the same.' },
+  6:{ ok:'&#10003; Correct — False! It depends on the code page: &eacute; in Western Europe, &#1081; in Cyrillic.', bad:'&#10007; This is False. Codes 128&ndash;255 change from one code page to another.' },
+  7:{ ok:'&#10003; Correct — False! Chinese uses thousands of characters; 256 codes are nowhere near enough.', bad:'&#10007; This is False. 256 codes can\'t cover thousands of Chinese characters.' },
+  8:{ ok:'&#10003; True! 8 bits = 1 byte per character.', bad:'&#10007; This is True. Extended ASCII uses 8 bits, which is exactly one byte.' },
+  9:{ ok:'&#10003; Correct — False! UTF-8 is variable-length: 1, 2, 3 or 4 bytes.', bad:'&#10007; This is False. UTF-8 uses 1 to 4 bytes depending on the character.' },
+  10:{ ok:'&#10003; True! Unicode decides the code point; UTF-8 decides how to store it in bytes.', bad:'&#10007; This is True. Unicode = the list of code points; UTF-8 = how they are stored.' },
+  11:{ ok:'&#10003; True! Most Chinese characters need 3 bytes; English letters need only 1.', bad:'&#10007; This is True. Chinese characters are usually 3 bytes each in UTF-8.' },
+  12:{ ok:'&#10003; True! A leading 0 marks a 1-byte character, which is exactly ASCII.', bad:'&#10007; This is True. Only 1-byte (ASCII) characters start with 0.' }
+};
+
+// ══════════════════════════════════════════════════
+//  TYPE-IN DATA
+// ══════════════════════════════════════════════════
+var INQ = {
+  in4a: { kind:'num', ans:'72', ok:'A = 65, so count on 7 letters: H = 72.', hint:'A = 65. H is the 8th letter, so add 7.' },
+  in4b: { kind:'num', ans:'104', ok:'Lower case is 32 more: 72 + 32 = 104.', hint:'Lower case = upper case + 32.' },
+  in4c: { kind:'num', ans:'55', ok:'The digit 0 is 48, so 7 is 48 + 7 = 55.', hint:'The digit <code>0</code> has code 48.' },
+  in4d: { kind:'bin', ans:'1000011', alt:['01000011'], ok:'C = 67 = 64 + 2 + 1 = <span class="bin">1000011</span>.', hint:'C = 67. Which of 64, 32, 16, 8, 4, 2, 1 add up to 67?' },
+  in5a: { kind:'txt', ans:'CODE', ok:'67 = C, 79 = O, 68 = D, 69 = E.', hint:'The codes are 67, 79, 68, 69. They are all between 65 and 90, so they are capitals.' },
+  in5b: { kind:'txt', ans:'bit', ok:'98 = b, 105 = i, 116 = t.', hint:'The codes are 98, 105, 116, all above 97, so they are lower case. Subtract 32 to find the capital.' },
+  in10a:{ kind:'num', ans:'128', ok:'256 &minus; 128 = 128 extra characters (codes 128 to 255).', hint:'Extended ASCII has 256 characters; ASCII has 128.' },
+  in10b:{ kind:'num', ans:'56', ok:'8 characters &times; 7 bits = 56 bits.', hint:'Count the characters, then multiply by 7.' },
+  in10c:{ kind:'num', ans:'88', ok:'11 characters (including the space) &times; 8 bits = 88 bits.', hint:'Count every character including the space, then multiply by 8.' },
+  in15a:{ kind:'num', ans:'5', ok:'C, a, f = 1 byte each, &eacute; = 2 bytes: 3 + 2 = 5.', hint:'Three ASCII letters at 1 byte each, plus &eacute;.' },
+  in15b:{ kind:'num', ans:'3', ok:'&pound; = 2 bytes, 5 = 1 byte: 3 bytes.', hint:'&pound; is a 2-byte character; the digit is ASCII.' },
+  in15c:{ kind:'num', ans:'5', ok:'&euro; = 3 bytes, 1 and 0 = 1 byte each: 5 bytes.', hint:'&euro; needs 3 bytes. Then add the two digits.' },
+  in15d:{ kind:'num', ans:'6', ok:'H and i = 1 byte each, &#128512; = 4 bytes: 6 bytes.', hint:'Emoji use 4 bytes.' }
+};
+
+// ══════════════════════════════════════════════════
+//  SORT / ORDER CHECKERS
+// ══════════════════════════════════════════════════
+function checkSort7() {
+  checkCols(7, {
+      'sort7-p': ['Q (81)','Space (32)','? (63)'],
+      'sort7-c': ['Line feed (10)','Backspace (8)','Delete (127)']
+    },
+    { 'sort7-p':'Printable', 'sort7-c':'Control' }, 6,
+    'All correct! Codes 0&ndash;31 and 127 are control characters. Space (32) is the first printable character.',
+    'Tip: codes 0&ndash;31 and 127 are control characters; 32&ndash;126 are printable.');
+}
+function checkSort16() {
+  checkCols(16, {
+      'sort16-1': ['A','?'],
+      'sort16-2': ['é','£'],
+      'sort16-3': ['€','中'],
+      'sort16-4': ['🎉','😀']
+    },
+    { 'sort16-1':'1 byte', 'sort16-2':'2 bytes', 'sort16-3':'3 bytes', 'sort16-4':'4 bytes' }, 8,
+    'All correct! ASCII characters use 1 byte, accented letters and &pound; use 2, &euro; and Chinese use 3, and emoji use 4.',
+    'Tip: check each character against the UTF-8 byte table above.');
+}
+function checkSort19() {
+  checkCols(19, {
+      'sort19-a': ['Uses 7 bits per character','Only 128 characters in total'],
+      'sort19-e': ['Codes 128–255 depend on the code page','Uses 8 bits to give 256 characters'],
+      'sort19-u': ['Uses 1 to 4 bytes per character','Can represent emoji and Chinese characters']
+    },
+    { 'sort19-a':'ASCII', 'sort19-e':'Extended ASCII', 'sort19-u':'Unicode / UTF-8' }, 6,
+    'All correct! 7 bits &rarr; 128 characters; 8 bits &rarr; 256 with code pages; UTF-8 &rarr; 1&ndash;4 bytes for every language and emoji.',
+    'Tip: link the number of bits to the number of characters.');
+}
+function checkDrop22() {
+  checkSlots(22, ['dz22a','dz22b','dz22c','dz22d','dz22e','dz22f','dz22g'],
+    ['7','128','code page','Unicode','code point','UTF-8','backward compatible'],
+    'All correct! A great summary of character encoding.',
+    ['Gap 1: ASCII uses <strong>7</strong> bits.',
+     'Gap 2: 7 bits give <strong>128</strong> characters.',
+     'Gap 3: codes 128&ndash;255 depend on the <strong>code page</strong>.',
+     'Gap 4: the universal character set is <strong>Unicode</strong>.',
+     'Gap 5: each character has a unique <strong>code point</strong>.',
+     'Gap 6: the 1-to-4-byte encoding is <strong>UTF-8</strong>.',
+     'Gap 7: matching ASCII makes it <strong>backward compatible</strong>.'],
+    'Drag a word into every gap before checking.');
+}
+
+// ══════════════════════════════════════════════════
+//  TEXT ENCODER EXPLORER
+// ══════════════════════════════════════════════════
+function utf8Bytes(cp) {
+  if (cp < 0x80) return [cp];
+  if (cp < 0x800) return [0xC0 | (cp >> 6), 0x80 | (cp & 63)];
+  if (cp < 0x10000) return [0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)];
+  return [0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)];
+}
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function byteHTML(b, i, n) {
+  var s = ('00000000' + b.toString(2)).slice(-8), p = n === 1 ? 1 : (i === 0 ? n + 1 : 2);
+  return '<span class="bin"><span class="pre">' + s.slice(0, p) + '</span>' + s.slice(p) + '</span>';
+}
+function updateEncoder() {
+  var txt = document.getElementById('enc-in').value, chars = Array.from(txt), out = document.getElementById('enc-out');
+  if (!chars.length) { out.innerHTML = '<p style="color:#666;font-size:12.5pt;">Type something above.</p>'; return; }
+  var rows = '', total = 0, nonAscii = 0, nonLatin1 = 0, shown = chars.slice(0, 20);
+  chars.forEach(function(c){ var cp = c.codePointAt(0), n = utf8Bytes(cp).length; total += n; if (cp > 127) nonAscii++; if (cp > 255) nonLatin1++; });
+  shown.forEach(function(c){
+    var cp = c.codePointAt(0), bs = utf8Bytes(cp);
+    rows += '<tr><td class="c" style="font-size:16pt;">' + (c === ' ' ? '<span style="font-size:10pt;color:#666;">space</span>' : esc(c)) + '</td>' +
+      '<td class="m">U+' + ('0000' + cp.toString(16).toUpperCase()).slice(-Math.max(4, cp.toString(16).length)) + '</td>' +
+      '<td class="c">' + cp + '</td>' +
+      '<td class="c">' + (cp < 128 ? '<span style="color:#388e3c;font-weight:700;">&#10003;</span>' : '<span style="color:#C62828;font-weight:700;">&#10007;</span>') + '</td>' +
+      '<td style="white-space:nowrap;">' + bs.map(function(b, i){ return byteHTML(b, i, bs.length); }).join(' ') + '</td>' +
+      '<td class="c"><strong>' + bs.length + '</strong></td></tr>';
+  });
+  var n = chars.length;
+  out.innerHTML = '<div style="overflow-x:auto;"><table class="cx-tbl enc-tbl" style="font-size:11.5pt;"><tr><th>Char</th><th>Code point</th><th>Denary</th><th>In ASCII?</th><th>UTF-8 bytes</th><th>Bytes</th></tr>' + rows + '</table></div>' +
+    (chars.length > 20 ? '<p style="font-size:11.5pt;color:#666;margin:4px 0 0;">Showing the first 20 characters; totals include all ' + n + '.</p>' : '') +
+    '<div class="enc-tot">' +
+    '<div><span>7-bit ASCII</span><strong>' + (nonAscii ? '&#10007; can\'t store' : (7 * n) + ' bits') + '</strong><em>' + (nonAscii ? nonAscii + ' character' + (nonAscii > 1 ? 's are' : ' is') + ' not in ASCII' : n + ' &times; 7 bits') + '</em></div>' +
+    '<div><span>Extended ASCII (Latin-1)</span><strong>' + (nonLatin1 ? '&#10007; can\'t store' : n + ' bytes') + '</strong><em>' + (nonLatin1 ? nonLatin1 + ' character' + (nonLatin1 > 1 ? 's are' : ' is') + ' beyond code 255' : n + ' &times; 1 byte') + '</em></div>' +
+    '<div class="hl"><span>UTF-8</span><strong>' + total + ' bytes</strong><em>1&ndash;4 bytes per character</em></div>' +
+    '<div><span>UTF-32 (fixed length)</span><strong>' + (4 * n) + ' bytes</strong><em>' + n + ' &times; 4 bytes</em></div>' +
+    '</div>';
+}
+document.getElementById('enc-in').addEventListener('input', updateEncoder);
+document.querySelectorAll('.enc-ex').forEach(function(b){ b.addEventListener('click', function(){ document.getElementById('enc-in').value = b.getAttribute('data-t'); updateEncoder(); }); });
+updateEncoder();
+
+function pickOpt(qNum, letter, el) {
+  if (mcqChosen[qNum]) return;
+  mcqChosen[qNum] = true;
+  var correct = MCQ_CORRECT[qNum], isOk = (letter === correct);
+  var box = document.getElementById('opts' + qNum), fb = document.getElementById('fb' + qNum);
+  box.querySelectorAll('.opt').forEach(function(o) {
+    o.classList.add('locked');
+    var m = o.getAttribute('onclick').match(/pickOpt\(\d+,'([a-d])'/), v = m ? m[1] : '';
+    if (v === correct) o.classList.add(isOk ? 'correct' : 'reveal');
+    else if (v === letter && !isOk) o.classList.add('wrong');
+  });
+  fb.style.display = 'block';
+  fb.className = 'fb ' + (isOk ? 'fb-ok' : 'fb-bad');
+  fb.innerHTML = isOk ? MCQ_FB[qNum].ok : (MCQ_FB[qNum][letter] || '&#10007; Not quite — the correct answer is highlighted in green above.');
+}
+
+function pickWopt(qNum, letter, el) {
+  if (woptChosen[qNum]) return;
+  woptChosen[qNum] = true;
+  var container = el.parentNode, correct = WOPT_CORRECT[qNum], isOk = (letter === correct);
+  container.querySelectorAll('.wopt').forEach(function(w) {
+    w.classList.add('locked');
+    var m = w.getAttribute('onclick').match(/pickWopt\(\d+,'([a-d])'/), v = m ? m[1] : '';
+    if (v === correct) w.classList.add(isOk ? 'correct' : 'reveal');
+    else if (v === letter && !isOk) w.classList.add('wrong');
+  });
+  var fb = document.getElementById('fb' + qNum);
+  fb.style.display = 'block';
+  fb.className = 'fb ' + (isOk ? 'fb-ok' : 'fb-bad');
+  fb.innerHTML = isOk ? WOPT_FB[qNum].ok : (WOPT_FB[qNum][letter] || '&#10007; Not quite — the correct answer is highlighted above.');
+}
+
+function doTF(n, userAns, correctAns) {
+  var row = document.getElementById('tf' + n);
+  if (!row || row.classList.contains('done')) return;
+  row.classList.add('done');
+  var isOk = (userAns === correctAns);
+  row.querySelectorAll('.tf-btn').forEach(function(b) {
+    var bT = b.textContent.trim() === 'True';
+    if (bT === userAns) b.className = isOk ? 'tf-btn ok' : 'tf-btn bad';
+    if (!isOk && bT === correctAns) b.className = 'tf-btn show';
+  });
+  var fb = document.createElement('div');
+  fb.style.cssText = 'margin-top:8px;padding:10px 14px;border-radius:6px;font-size:13pt;line-height:1.6;font-family:Lato,sans-serif;';
+  fb.style.background = isOk ? '#e8f5e9' : '#ffebee';
+  fb.style.color      = isOk ? '#1b5e20' : '#7f0000';
+  fb.style.border     = isOk ? '1px solid #81c784' : '1px solid #ef9a9a';
+  fb.innerHTML = isOk ? TF_DATA[n].ok : TF_DATA[n].bad;
+  row.appendChild(fb);
+}
+
+function runMatch(matchId, btnId, resId, okMsg, badMsg) {
+  var rows = document.querySelectorAll('#' + matchId + ' .match-row'), allOk = true;
+  rows.forEach(function(row) {
+    row.classList.remove('ok','bad');
+    var sel = row.querySelector('.match-sel');
+    if (sel.value === sel.getAttribute('data-ans')) row.classList.add('ok');
+    else { row.classList.add('bad'); allOk = false; }
+  });
+  var res = document.getElementById(resId);
+  res.style.display = 'block';
+  if (allOk) {
+    res.className = 'match-result fb fb-ok'; res.innerHTML = '&#10003; ' + okMsg;
+    document.getElementById(btnId).disabled = true;
+    rows.forEach(function(r){ r.querySelector('.match-sel').disabled = true; });
+  } else {
+    res.className = 'match-result fb fb-bad'; res.innerHTML = '&#10007; ' + badMsg;
+  }
+}
+var inqTries = {};
+function normNum(s) { return s.replace(/[−–—]/g, '-').replace(/[\s+]/g, ''); }
+function checkInq(id) {
+  var inp = document.getElementById(id), d = INQ[id];
+  if (inp.disabled) return;
+  var row = inp.parentNode, fb = row.querySelector('.inq-fb'), btn = row.querySelector('.inq-btn');
+  var raw = inp.value, ok = false;
+  if (raw.trim() === '') { fb.style.display = 'block'; fb.style.background = '#fff3e0'; fb.style.color = '#e65100'; fb.style.border = '1px solid #ffcc80'; fb.innerHTML = 'Type an answer first.'; return; }
+  if (d.kind === 'num') { var n = parseFloat(normNum(raw)); ok = !isNaN(n) && /^-?\d*\.?\d+$/.test(normNum(raw)) && Math.abs(n - parseFloat(d.ans)) < 1e-9; }
+  else if (d.kind === 'txt') { ok = raw.trim().replace(/\s+/g, '') === d.ans; }
+  else { var cl = raw.replace(/[\s.]/g, ''); ok = cl === d.ans || (d.alt && d.alt.indexOf(cl) > -1); }
+  fb.style.display = 'block';
+  if (ok) {
+    inp.className = 'inq ok'; inp.disabled = true; btn.disabled = true;
+    fb.style.background = '#e8f5e9'; fb.style.color = '#1b5e20'; fb.style.border = '1px solid #81c784';
+    fb.innerHTML = '&#10003; Correct! ' + d.ok;
+  } else {
+    inqTries[id] = (inqTries[id] || 0) + 1;
+    inp.className = 'inq bad';
+    fb.style.background = '#ffebee'; fb.style.color = '#7f0000'; fb.style.border = '1px solid #ef9a9a';
+    if (inqTries[id] >= 2) {
+      inp.disabled = true; btn.disabled = true;
+      var shown = d.kind === 'num' ? d.ans.replace('-', '&minus;') : '<span class="bin">' + d.ans + '</span>';
+      fb.innerHTML = '&#10007; The answer is <strong>' + shown + '</strong>. ' + d.ok;
+    } else {
+      fb.innerHTML = '&#10007; Not quite. Try once more. Hint: ' + d.hint;
+    }
+  }
+}
+document.querySelectorAll('.inq').forEach(function(inp){
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') checkInq(inp.id); });
+  inp.addEventListener('input', function(){ if (inp.classList.contains('bad')) inp.className = 'inq'; });
+});
+
+var DONE = {};
+document.querySelectorAll('[id^="bank"] .drag-chip').forEach(function(c){ c.setAttribute('data-home', c.parentNode.id); });
+function actOf(el) { return el && el.closest ? el.closest('.act') : null; }
+function dropTarget(el) {
+  if (el && el.nodeType !== 1) el = el.parentNode;
+  return el && el.closest ? el.closest('.drop-zone, .drag-bank') : null;
+}
+function placeChip(chip, tgt) {
+  if (!chip || !tgt || chip.classList.contains('locked')) return;
+  var act = actOf(tgt);
+  if (!act || actOf(chip) !== act || DONE[act.getAttribute('data-n')]) return;
+  if (tgt.classList.contains('drop-zone')) {
+    var d = tgt.querySelector('.drag-chip');
+    if (d === chip) return;
+    if (d) {
+      var from = chip.parentNode;
+      if (from.classList.contains('drop-zone')) from.appendChild(d);
+      else document.getElementById(d.getAttribute('data-home')).appendChild(d);
+    }
+    tgt.appendChild(chip);
+  } else if (tgt !== chip.parentNode) {
+    tgt.appendChild(chip);
+  }
+}
+var _drag = null;
+document.addEventListener('dragstart', function(e) {
+  var t = e.target;
+  if (t.classList && t.classList.contains('drag-chip') && !t.classList.contains('locked')) {
+    _drag = t; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', t.textContent);
+  }
+});
+document.addEventListener('dragover', function(e) { var t = dropTarget(e.target); if (t && _drag) { e.preventDefault(); t.classList.add('drag-over'); } });
+document.addEventListener('dragleave', function(e) { var t = dropTarget(e.target); if (t) t.classList.remove('drag-over'); });
+document.addEventListener('drop', function(e) {
+  e.preventDefault();
+  var t = dropTarget(e.target);
+  if (t) { t.classList.remove('drag-over'); placeChip(_drag, t); }
+  _drag = null;
+});
+document.addEventListener('dragend', function() {
+  _drag = null;
+  document.querySelectorAll('.drag-over').forEach(function(z){ z.classList.remove('drag-over'); });
+});
+var _pick = null;
+function unpick() { if (_pick) _pick.classList.remove('picked'); _pick = null; }
+document.addEventListener('click', function(e) {
+  var el = e.target; if (!el.closest) return;
+  var chip = el.closest('.drag-chip'), tgt = el.closest('.drop-zone, .drag-bank');
+  if (!_pick) { if (chip && !chip.classList.contains('locked')) { _pick = chip; chip.classList.add('picked'); } return; }
+  if (chip === _pick) { unpick(); return; }
+  if (chip && !chip.classList.contains('locked') && !chip.parentNode.classList.contains('drop-zone') && actOf(chip) === actOf(_pick)) {
+    unpick(); _pick = chip; chip.classList.add('picked'); return;
+  }
+  if (tgt) { placeChip(_pick, tgt); unpick(); return; }
+  unpick();
+});
+function getDZ(id) { var z = document.getElementById(id), c = z ? z.querySelector('.drag-chip') : null; return c ? c.textContent.trim() : ''; }
+function getSort(id) { var z = document.getElementById(id); return z ? Array.from(z.querySelectorAll('.drag-chip')).map(function(c){ return c.textContent.trim(); }) : []; }
+function lockAct(n) {
+  var act = document.querySelector('.act[data-n="' + n + '"]');
+  if (act) act.querySelectorAll('.drag-chip').forEach(function(c){ c.classList.add('locked'); c.setAttribute('draggable','false'); });
+}
+function checkSlots(n, ids, ans, okMsg, hints, emptyMsg) {
+  if (DONE[n]) return;
+  unpick();
+  var vals = ids.map(getDZ), res = document.getElementById('res' + n);
+  res.style.display = 'block';
+  if (vals.some(function(v){ return v === ''; })) { res.className = 'drag-result fb fb-bad'; res.innerHTML = '&#10007; ' + emptyMsg; return; }
+  var wrong = [];
+  vals.forEach(function(v, i){ if (v !== ans[i]) wrong.push(hints[i]); });
+  if (wrong.length === 0) {
+    DONE[n] = true; document.getElementById('btn' + n).disabled = true; lockAct(n);
+    res.className = 'drag-result fb fb-ok'; res.innerHTML = '&#10003; ' + okMsg;
+  } else {
+    res.className = 'drag-result fb fb-bad';
+    res.innerHTML = '&#10007; Not quite. ' + wrong.slice(0, 2).join(' ') + (wrong.length > 2 ? ' (' + (wrong.length - 2) + ' more to fix.)' : '');
+  }
+}
+function checkCols(n, cols, names, total, okMsg, tip) {
+  if (DONE[n]) return;
+  unpick();
+  var res = document.getElementById('res' + n), count = 0, wrong = [];
+  res.style.display = 'block';
+  Object.keys(cols).forEach(function(zone) {
+    getSort(zone).forEach(function(v) {
+      count++;
+      if (cols[zone].indexOf(v) === -1) {
+        var home = Object.keys(cols).filter(function(z){ return cols[z].indexOf(v) !== -1; })[0];
+        wrong.push('“' + v + '” belongs in <strong>' + names[home] + '</strong>.');
+      }
+    });
+  });
+  if (count < total) { res.className = 'drag-result fb fb-bad'; res.innerHTML = '&#10007; Drag all ' + total + ' chips into a column before checking.'; return; }
+  if (wrong.length === 0) {
+    DONE[n] = true; document.getElementById('btn' + n).disabled = true; lockAct(n);
+    res.className = 'drag-result fb fb-ok'; res.innerHTML = '&#10003; ' + okMsg;
+  } else {
+    res.className = 'drag-result fb fb-bad'; res.innerHTML = '&#10007; ' + wrong.slice(0, 2).join(' ') + ' ' + tip;
+  }
+}
+
+</script>
+</body>
+</html>
